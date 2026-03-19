@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Podium Winners This Week</title>
+  <style>
+    :root {
+      --bg: #070611;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --muted2: rgba(255,255,255,0.58);
+      --accent: #a100ff;
+      --accent2: #5c00ff;
+      --trackRotate: 0deg;
+      --panel: rgba(255,255,255,0.06);
+      --shadow: 0 18px 45px rgba(0,0,0,0.45);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 700px at 18% 12%, rgba(161,0,255,0.30), transparent 62%),
+        radial-gradient(1100px 900px at 78% 28%, rgba(92,0,255,0.20), transparent 60%),
+        linear-gradient(180deg, #04030a, var(--bg));
+      min-height: 100vh;
+      display: block;
+      padding: 0;
+    }
+
+    .frame {
+      width: 100%;
+      border-radius: 0;
+      border: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      box-shadow: none;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .celebrate {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+    .celebrate.is-on {
+      opacity: 1;
+    }
+
+    .spray {
+      position: absolute;
+      left: 50%;
+      top: 36px;
+      transform: translateX(-50%);
+      width: min(880px, 92vw);
+      height: 260px;
+      overflow: visible;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,0.35));
+    }
+
+    .sprayLine {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: dash 1100ms ease-out forwards;
+    }
+
+    .sprayLine.a { animation-delay: 0ms; }
+    .sprayLine.b { animation-delay: 90ms; }
+    .sprayLine.c { animation-delay: 160ms; }
+
+    @keyframes dash {
+      0% { stroke-dashoffset: 520; opacity: 0; }
+      12% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .bubbles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .droplets {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .droplet {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      width: var(--s);
+      height: calc(var(--s) * 1.6);
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.95), rgba(255,255,255,0.55) 35%, rgba(255,215,0,0.25) 70%, rgba(0,0,0,0));
+      opacity: 0;
+      transform: translate(-50%, 0) rotate(var(--r));
+      animation: sprayDrop var(--d) cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.25));
+    }
+
+    @keyframes sprayDrop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) rotate(var(--r));
+      }
+      10% { opacity: 1; }
+      55% {
+        opacity: 0.95;
+        transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--r));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx2)), calc(var(--dy2))) rotate(calc(var(--r) + 35deg));
+      }
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -40px;
+      width: var(--s);
+      height: var(--s);
+      left: var(--x);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 38%, rgba(255,215,0,0.18) 68%, rgba(0,0,0,0) 75%);
+      opacity: 0;
+      transform: translateY(0) scale(0.9);
+      animation: floatUp var(--d) ease-out forwards;
+      filter: blur(0.1px);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.9); }
+      10% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(calc(-1 * var(--h))) scale(1.08); }
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .conf {
+      position: absolute;
+      top: -20px;
+      left: var(--x);
+      width: 10px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--c);
+      opacity: 0;
+      transform: rotate(var(--r));
+      animation: fall var(--d) ease-in forwards;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.25));
+    }
+
+    @keyframes fall {
+      0% { opacity: 0; transform: translateY(0) rotate(var(--r)); }
+      10% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(var(--h)) rotate(calc(var(--r) + 120deg)); }
+    }
+
+    header {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+    }
+
+    header .right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .logo {
+      height: 34px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+      opacity: 0.95;
+    }
+
+    .logoCenter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+    }
+
+    .logoCenter .logo {
+      height: 44px;
+    }
+
+    header .left {
+      flex: 1 1 0;
+      min-width: 260px;
+    }
+
+    header .right {
+      flex: 1 1 0;
+      min-width: 220px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+      font-weight: 800;
+    }
+
+    .sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(161,0,255,0.24);
+      background: linear-gradient(180deg, rgba(161,0,255,0.14), rgba(255,255,255,0.04));
+      color: rgba(255,255,255,0.80);
+      white-space: nowrap;
+    }
+
+    .content {
+      padding: 16px 18px 18px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+    }
+
+    .season {
+      padding: 0 18px 18px;
+      overflow: visible;
+    }
+
+    .seasonHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .seasonHeader .title {
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      font-weight: 900;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+    }
+
+    .seasonHeader .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .seasonList {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .seasonSplit {
+      padding: 0 18px 18px;
+      overflow: visible;
+    }
+
+    .seasonSplitHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .seasonSplitHeader .title {
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      font-weight: 900;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+    }
+
+    .seasonSplitHeader .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .seasonSplitGrid {
+      display: grid;
+      grid-template-columns: 1fr minmax(320px, 520px) 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .seasonSide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(10, auto);
+      grid-auto-flow: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .trackCard {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+      position: relative;
+      min-height: 220px;
+    }
+
+    .trackStack {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .raceMeta {
+      padding: 12px 12px 4px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .raceMetaTitle {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.14px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      text-align: center;
+    }
+
+    .raceMetaSub {
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .trackMapArea {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .racePodium {
+      padding: 8px 12px 12px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .racePodiumTitle {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .racePodiumGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+    }
+
+    .racePodiumItem {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      padding: 8px 8px;
+      min-width: 0;
+      min-height: 84px;
+    }
+
+    .racePodiumItem[data-pos="1"] {
+      border-color: rgba(255,215,0,0.20);
+      background: linear-gradient(180deg, rgba(255,215,0,0.10), rgba(255,255,255,0.03));
+      order: 2;
+      min-height: 108px;
+    }
+
+    .racePodiumItem[data-pos="2"] {
+      border-color: rgba(220,220,235,0.18);
+      background: linear-gradient(180deg, rgba(220,220,235,0.08), rgba(255,255,255,0.03));
+      order: 3;
+      min-height: 92px;
+    }
+
+    .racePodiumItem[data-pos="3"] {
+      border-color: rgba(205,127,50,0.18);
+      background: linear-gradient(180deg, rgba(205,127,50,0.08), rgba(255,255,255,0.03));
+      order: 1;
+      min-height: 92px;
+    }
+
+    .racePodiumPos {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 6px;
+    }
+
+    .racePodiumName {
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .racePodiumTeam {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.70);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trackRotator {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .trackRotatorInner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      transform: rotate(var(--trackRotate));
+      transform-origin: 50% 50%;
+    }
+
+    .trackImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .trackImg.bg {
+      object-fit: cover;
+      filter: blur(14px) saturate(1.05);
+      transform: scale(1.08);
+      opacity: 0.75;
+    }
+
+    .trackImg.fg {
+      object-fit: contain;
+      transform: scale(1.18);
+    }
+
+    .trackMissing {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      background:
+        radial-gradient(700px 420px at 35% 22%, rgba(161,0,255,0.18), transparent 62%),
+        radial-gradient(820px 520px at 72% 34%, rgba(92,0,255,0.12), transparent 60%),
+        rgba(7, 5, 16, 0.70);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .trackCard.is-missing .trackMissing {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1200px) {
+      .seasonSplitGrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .teamRow {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      padding: 10px 10px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .teamRow:hover {
+      border-color: rgba(161,0,255,0.24);
+      background: rgba(161,0,255,0.08);
+    }
+
+    .teamRow.is-open {
+      border-color: rgba(161,0,255,0.30);
+      background: rgba(161,0,255,0.10);
+    }
+
+    .teamTop {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pos {
+      width: 44px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.88);
+      border: 1px solid rgba(161,0,255,0.24);
+      background: linear-gradient(180deg, rgba(161,0,255,0.14), rgba(255,255,255,0.04));
+    }
+
+    .teamText {
+      min-width: 0;
+    }
+
+    .teamName {
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .teamMgr {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.86);
+      white-space: nowrap;
+    }
+
+    .teamDetails {
+      margin-top: 0;
+      padding: 10px 10px;
+      border: 1px solid rgba(161,0,255,0.22);
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.35;
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      background: rgba(7, 5, 16, 0.92);
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+      z-index: 10;
+      white-space: pre-line;
+    }
+
+    .teamRow.is-open .teamDetails {
+      display: block;
+    }
+
+    @media (max-width: 1400px) {
+      .seasonList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1100px) {
+      .seasonList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .seasonList { grid-template-columns: 1fr; }
+    }
+
+    .podium {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid rgba(161,0,255,0.22);
+      background: linear-gradient(180deg, rgba(161,0,255,0.12), rgba(255,255,255,0.03));
+      padding: 12px 12px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+      min-height: 175px;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    /* Classic podium layout: 2nd - 1st - 3rd */
+    .card[data-rank="2"] { order: 1; min-height: 190px; }
+    .card[data-rank="1"] { order: 2; min-height: 240px; }
+    .card[data-rank="3"] { order: 3; min-height: 190px; }
+
+    .card[data-rank="1"] {
+      border-color: rgba(255,215,0,0.20);
+      background: linear-gradient(180deg, rgba(255,215,0,0.10), rgba(161,0,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .card[data-rank="2"] {
+      border-color: rgba(220,220,235,0.18);
+      background: linear-gradient(180deg, rgba(220,220,235,0.08), rgba(161,0,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .card[data-rank="3"] {
+      border-color: rgba(205,127,50,0.18);
+      background: linear-gradient(180deg, rgba(205,127,50,0.08), rgba(161,0,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(161,0,255,0.36);
+      background: linear-gradient(180deg, rgba(161,0,255,0.18), rgba(255,255,255,0.04));
+    }
+
+    .card.is-selected {
+      border-color: rgba(255,255,255,0.34);
+      box-shadow: 0 16px 45px rgba(161,0,255,0.22);
+    }
+
+    .rank {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank b {
+      font-weight: 900;
+    }
+
+    .medal {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.86);
+    }
+
+    .team {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .mgr {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pts {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 10px;
+    }
+
+    .drivers {
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.35;
+    }
+
+    .stripe {
+      position: absolute;
+      inset: auto -36px -36px auto;
+      width: 170px;
+      height: 170px;
+      transform: rotate(22deg);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.16), rgba(161,0,255,0.24), rgba(0,0,0,0));
+      pointer-events: none;
+    }
+
+    .details {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      padding: 12px 12px;
+      min-height: 160px;
+    }
+
+    .detailsTitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      font-weight: 900;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 8px 10px;
+      align-items: baseline;
+      font-size: 13px;
+    }
+
+    .k {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.62);
+    }
+
+    .v {
+      color: rgba(255,255,255,0.92);
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .v small {
+      display: block;
+      color: var(--muted2);
+      font-weight: 500;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 900px) {
+      .content { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .podium { grid-template-columns: 1fr; }
+      .card[data-rank="2"], .card[data-rank="1"], .card[data-rank="3"] { order: initial; min-height: 175px; }
+    }
+
+    @media (max-width: 520px) {
+      .logo { height: 28px; }
+      .logoCenter .logo { height: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" role="img" aria-label="Podium winners graphic">
+    <div class="celebrate" id="celebrate" aria-hidden="true"></div>
+    <header>
+      <div class="left">
+        <h1>Our podium winners this week are</h1>
+        <div class="sub">Click a podium place to view full details.</div>
+      </div>
+      <div class="logoCenter" aria-hidden="true">
+        <img class="logo" alt="" src="https://companieslogo.com/img/orig/ACN_BIG.D-871a76ce.png?t=1720244490" />
+      </div>
+      <div class="right">
+        <div class="chip">Reinventors F1</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="podium" id="podium"></section>
+      <aside class="details" id="details">
+        <div class="detailsTitle">Winner details</div>
+        <div class="kv" id="kv"></div>
+      </aside>
+    </div>
+
+    <section class="seasonSplit">
+      <div class="seasonSplitHeader">
+        <div class="title">Season standings</div>
+        <div class="hint">Click a team to reveal drivers.</div>
+      </div>
+      <div class="seasonSplitGrid">
+        <div class="seasonSide" id="seasonLeft"></div>
+        <div class="trackCard">
+          <div class="trackStack">
+            <div class="raceMeta">
+              <div class="raceMetaTitle" id="raceMetaTitle">Race</div>
+              <div class="raceMetaSub" id="raceMetaSub">—</div>
+            </div>
+
+            <div class="trackMapArea">
+              <div class="trackRotator">
+                <div class="trackRotatorInner">
+                  <img class="trackImg bg" id="raceMapImgBg" alt="" aria-hidden="true" />
+                  <img class="trackImg fg" id="raceMapImg" src="race-map.jpg" alt="Race track map" />
+                </div>
+              </div>
+              <div class="trackMissing" id="trackMissing">Track image not found. Put the image next to <b>podium.html</b> named <b>race-map.jpg</b> or <b>race-map.png</b>.</div>
+            </div>
+
+            <div class="racePodium">
+              <div class="racePodiumTitle">Race podium</div>
+              <div class="racePodiumGrid" id="racePodium"></div>
+            </div>
+          </div>
+        </div>
+        <div class="seasonSide" id="seasonRight"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const winners = [
+      {
+        rank: 1,
+        teamName: "MaxxedOut33",
+        manager: "Aman D'Souza",
+        pts: 262,
+        drivers: ["Max Verstappen", "Isack Hadjar", "Arvid Lindblad", "Oliver Bearman", "Sergio Perez"],
+        constructors: ["Mercedes", "Racing Bulls"],
+      },
+      {
+        rank: 2,
+        teamName: "scarlet speedsters2",
+        manager: "Aadil Waghat",
+        pts: 259,
+        drivers: ["Charles Leclerc", "George Russell", "Arvid Lindblad", "Oliver Bearman", "Gabriel Bortoleto"],
+        constructors: ["Ferrari", "Racing Bulls"],
+      },
+      {
+        rank: 3,
+        teamName: "Fly, you fools",
+        manager: "Tom Whiting",
+        pts: 251,
+        drivers: ["Oliver Bearman", "Charles Leclerc", "George Russell", "Liam Lawson", "Arvid Lindblad"],
+        constructors: ["Ferrari", "Racing Bulls"],
+      },
+    ];
+
+    const podium = document.getElementById('podium');
+    const kv = document.getElementById('kv');
+    const celebrate = document.getElementById('celebrate');
+    const seasonLeft = document.getElementById('seasonLeft');
+    const seasonRight = document.getElementById('seasonRight');
+
+    const seasonStandings = [
+      { position: 1, teamName: "Fly, you fools", manager: "Tom Whiting", pts: 756, drivers: ["Max Verstappen", "Kimi Antonelli", "George Russell", "Charles Leclerc", "Lewis Hamilton"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 2, teamName: "scarlet speedsters2", manager: "Aadil Waghat", pts: 740, drivers: ["Charles Leclerc", "George Russell", "Kimi Antonelli", "Lando Norris", "Lewis Hamilton"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 3, teamName: "Ratty Racing!", manager: "Paul Rattan", pts: 666, drivers: ["Kimi Antonelli", "Nico Hulkenberg", "Valtteri Bottas", "Liam Lawson", "Sergio Perez"], constructors: ["Mercedes", "Ferrari"] },
+      { position: 4, teamName: "Aeromanxy GP", manager: "Joseph Baker", pts: 665, drivers: ["Kimi Antonelli", "Lewis Hamilton", "Nico Hulkenberg", "Esteban Ocon", "Oliver Bearman"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 5, teamName: "Gio_Accenture", manager: "Gianfranco Labriola", pts: 644, drivers: ["Charles Leclerc", "Lewis Hamilton", "Oliver Bearman", "Esteban Ocon", "Nico Hulkenberg"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 6, teamName: "forzaferrraaari", manager: "Sergej Dzigajev", pts: 634, drivers: ["Charles Leclerc", "Liam Lawson", "Franco Colapinto", "Valtteri Bottas", "Sergio Perez"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 7, teamName: "DROP TABLE FerariStrategy", manager: "Thomas Deas", pts: 628, drivers: ["Charles Leclerc", "Kimi Antonelli", "Liam Lawson", "Nico Hulkenberg", "Oliver Bearman"], constructors: ["Haas F1 Team", "Ferrari"] },
+      { position: 8, teamName: "Madness in the Midfield", manager: "Matthew Boughen", pts: 626, drivers: ["George Russell", "Nico Hulkenberg", "Charles Leclerc", "Arvid Lindblad", "Sergio Perez"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 9, teamName: "Speed88", manager: "Rami Aly", pts: 621, drivers: ["Charles Leclerc", "Kimi Antonelli", "Esteban Ocon", "Oliver Bearman", "Nico Hulkenberg"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 10, teamName: "DRS & Chill....", manager: "Pranay Shrestha", pts: 618, drivers: ["Lewis Hamilton", "Valtteri Bottas", "Arvid Lindblad", "Franco Colapinto", "Liam Lawson"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 11, teamName: "The Rawe Ceekers", manager: "Becks Fleet", pts: 616, drivers: ["Gabriel Bortoleto", "Pierre Gasly", "George Russell", "Oliver Bearman", "Arvid Lindblad"], constructors: ["Ferrari", "Alpine"] },
+      { position: 12, teamName: "IgnoreTheWarningSainz", manager: "Ronnie Ishimwe", pts: 563, drivers: ["Isack Hadjar", "Esteban Ocon", "Pierre Gasly", "Oliver Bearman", "Nico Hulkenberg"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 13, teamName: "Sainz_Fiction", manager: "Ruth Amey", pts: 544, drivers: ["Charles Leclerc", "Carlos Sainz", "Isack Hadjar", "Arvid Lindblad", "Oliver Bearman"], constructors: ["Racing Bulls", "Mercedes"] },
+      { position: 14, teamName: "MaxxedOut33", manager: "Aman D'Souza", pts: 535, drivers: ["Max Verstappen", "Isack Hadjar", "Arvid Lindblad", "Oliver Bearman", "Sergio Perez"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 15, teamName: "Max_Verstrapp-in", manager: "Oscar Hassall", pts: 534, drivers: ["George Russell", "Arvid Lindblad", "Gabriel Bortoleto", "Isack Hadjar", "Oliver Bearman"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 16, teamName: "Brand Newey", manager: "Jonathan Clarke", pts: 529, drivers: ["Gabriel Bortoleto", "Valtteri Bottas", "Oliver Bearman", "George Russell", "Isack Hadjar"], constructors: ["Mercedes", "Haas F1 Team"] },
+      { position: 17, teamName: "Ross Racing", manager: "Ross McCulloch", pts: 523, drivers: ["George Russell", "Alexander Albon", "Pierre Gasly", "Nico Hulkenberg", "Liam Lawson"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 18, teamName: "Justice_For_Yuki_", manager: "Quang Qu", pts: 515, drivers: ["Max Verstappen", "Pierre Gasly", "Liam Lawson", "Carlos Sainz", "Sergio Perez"], constructors: ["Alpine", "Ferrari"] },
+      { position: 19, teamName: "Ice Nine", manager: "Rob Nessler", pts: 508, drivers: ["George Russell", "Oliver Bearman", "Carlos Sainz", "Liam Lawson", "Fernando Alonso"], constructors: ["Ferrari", "Williams"] },
+      { position: 20, teamName: "Aveng3rs", manager: "Matt Skrabanek", pts: 498, drivers: ["Esteban Ocon", "Nico Hulkenberg", "Isack Hadjar", "Oliver Bearman", "Alexander Albon"], constructors: ["Ferrari", "Mercedes"] },
+      { position: 21, teamName: "Here we go!", manager: "David Edwards", pts: 494, drivers: ["Gabriel Bortoleto", "Oliver Bearman", "Charles Leclerc", "Isack Hadjar", "Nico Hulkenberg"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 22, teamName: "Hustle Russell", manager: "DAVID LITTLECOTT", pts: 492, drivers: ["Charles Leclerc", "Nico Hulkenberg", "Oliver Bearman", "Isack Hadjar", "Arvid Lindblad"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 23, teamName: "Jack's Scary Team", manager: "Jack Schwab", pts: 477, drivers: ["George Russell", "Isack Hadjar", "Carlos Sainz", "Arvid Lindblad", "Oliver Bearman"], constructors: ["Ferrari", "Racing Bulls"] },
+      { position: 24, teamName: "smooth operatorrrrrsss", manager: "Megan Easby", pts: 465, drivers: ["Liam Lawson", "Valtteri Bottas", "Carlos Sainz", "George Russell", "Alexander Albon", "Franco Colapinto"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 25, teamName: "Eau Rouge Ace", manager: "Colin Strongitharm", pts: 462, drivers: ["George Russell", "Charles Leclerc", "Carlos Sainz", "Esteban Ocon", "Isack Hadjar"], constructors: ["Haas F1 Team", "Racing Bulls"] },
+      { position: 26, teamName: "becca03", manager: "Rebecca McGuire", pts: 458, drivers: ["Arvid Lindblad", "Gabriel Bortoleto", "Oliver Bearman", "Isack Hadjar", "Nico Hulkenberg"], constructors: ["Mercedes", "Ferrari"] },
+      { position: 27, teamName: "FXRacer10", manager: "Arsalan Rauf", pts: 458, drivers: ["Max Verstappen", "Nico Hulkenberg", "Liam Lawson", "Oliver Bearman", "Pierre Gasly"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 28, teamName: "Kylopups F1 Team", manager: "David Allen", pts: 449, drivers: ["Lewis Hamilton", "Isack Hadjar", "Gabriel Bortoleto", "Carlos Sainz", "Pierre Gasly"], constructors: ["Ferrari", "Racing Bulls"] },
+      { position: 29, teamName: "interchaos", manager: "Beatriz Celiberto", pts: 439, drivers: ["Kimi Antonelli", "Alexander Albon", "Nico Hulkenberg", "Esteban Ocon", "Isack Hadjar"], constructors: ["Mercedes", "Audi"] },
+      { position: 30, teamName: "Too Slow Too Furious", manager: "Bruce Mattheus", pts: 421, drivers: ["George Russell", "Pierre Gasly", "Oliver Bearman", "Gabriel Bortoleto", "Liam Lawson"], constructors: ["Red Bull Racing", "Williams"] },
+      { position: 31, teamName: "ForeverGooner", manager: "Sai Sekar", pts: 408, drivers: ["Max Verstappen", "Kimi Antonelli", "Arvid Lindblad", "Valtteri Bottas", "Nico Hulkenberg"], constructors: ["Ferrari", "Haas F1 Team"] },
+      { position: 32, teamName: "Fast & Focused", manager: "Jignasha Patel", pts: 354, drivers: ["Kimi Antonelli", "Sergio Perez", "Fernando Alonso", "Oliver Bearman", "Isack Hadjar"], constructors: ["Mercedes", "Audi"] },
+      { position: 33, teamName: "AP26-27", manager: "Aaditya Pal", pts: 350, drivers: ["George Russell", "Arvid Lindblad", "Oliver Bearman", "Isack Hadjar", "Liam Lawson"], constructors: ["Mercedes", "Racing Bulls"] },
+      { position: 34, teamName: "Quantum Pit Stop", manager: "Jessica Doyle", pts: 308, drivers: ["Oliver Bearman", "Fernando Alonso", "Esteban Ocon", "Nico Hulkenberg", "Gabriel Bortoleto"], constructors: ["McLaren", "Mercedes"] },
+      { position: 35, teamName: "Team Sapra", manager: "Varun Sapra", pts: 300, drivers: ["Max Verstappen", "Esteban Ocon", "Oliver Bearman", "Nico Hulkenberg", "Valtteri Bottas"], constructors: ["McLaren", "Haas F1 Team"] },
+      { position: 36, teamName: "Necessary Speed", manager: "Craig Groenewald", pts: 264, drivers: ["George Russell", "Arvid Lindblad", "Gabriel Bortoleto", "Oliver Bearman", "Isack Hadjar"], constructors: ["Mercedes", "Audi"] },
+      { position: 37, teamName: "LStorms", manager: "Luis Storms", pts: 263, drivers: ["Max Verstappen", "Nico Hulkenberg", "Arvid Lindblad", "Sergio Perez", "Carlos Sainz"], constructors: ["Red Bull Racing", "Cadillac"] },
+      { position: 38, teamName: "Not going to plando", manager: "Jonny Muir", pts: 254, drivers: ["Lando Norris", "Nico Hulkenberg", "Valtteri Bottas", "Alexander Albon", "Carlos Sainz"], constructors: ["Mercedes", "Cadillac"] },
+      { position: 39, teamName: "Box Box Oops..", manager: "Ananya Kumar", pts: 231, drivers: ["Oscar Piastri", "Nico Hulkenberg", "Carlos Sainz", "Oliver Bearman", "Isack Hadjar"], constructors: ["Ferrari", "Audi"] },
+      { position: 40, teamName: "Rex Racers!", manager: "Cassie Scarlett", pts: 120, drivers: ["Oscar Piastri", "Isack Hadjar", "Alexander Albon", "Fernando Alonso", "Nico Hulkenberg"], constructors: ["Audi", "Ferrari"] },
+    ];
+
+    const raceMeta = {
+      location: 'Australian Grand Prix',
+      date: 'Melbourne',
+      year: '2026',
+    };
+
+    const racePodium = [
+      { pos: 1, name: 'George Russell', team: 'Mercedes' },
+      { pos: 2, name: 'Kimi Antonelli', team: 'Mercedes' },
+      { pos: 3, name: 'Charles Leclerc', team: 'Ferrari' },
+    ];
+
+    function rand(a, b) {
+      return a + Math.random() * (b - a);
+    }
+
+    function champagnePop() {
+      if (!celebrate) return;
+      celebrate.innerHTML = '';
+      celebrate.classList.add('is-on');
+
+      const spray = document.createElement('div');
+      spray.className = 'spray';
+      spray.innerHTML = `
+        <svg viewBox="0 0 900 260" width="100%" height="100%" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(255,215,0,0.85)" />
+              <stop offset="0.55" stop-color="rgba(255,255,255,0.92)" />
+              <stop offset="1" stop-color="rgba(161,0,255,0.70)" />
+            </linearGradient>
+            <linearGradient id="g2" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="rgba(255,215,0,0.75)" />
+              <stop offset="0.55" stop-color="rgba(255,255,255,0.92)" />
+              <stop offset="1" stop-color="rgba(92,0,255,0.70)" />
+            </linearGradient>
+          </defs>
+          <path class="sprayLine a" d="M 450 230 C 400 140, 310 85, 160 55" fill="none" stroke="url(#g1)" stroke-width="8" opacity="0.95" />
+          <path class="sprayLine b" d="M 450 230 C 450 120, 450 65, 450 30" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="6" opacity="0.9" />
+          <path class="sprayLine c" d="M 450 230 C 500 140, 590 85, 740 55" fill="none" stroke="url(#g2)" stroke-width="8" opacity="0.95" />
+        </svg>
+      `;
+
+      const bubbles = document.createElement('div');
+      bubbles.className = 'bubbles';
+      for (let i = 0; i < 22; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const s = rand(10, 26);
+        b.style.setProperty('--s', `${s}px`);
+        b.style.setProperty('--x', `${rand(8, 92)}%`);
+        b.style.setProperty('--h', `${rand(180, 420)}px`);
+        b.style.setProperty('--d', `${rand(900, 1700)}ms`);
+        b.style.animationDelay = `${rand(0, 220)}ms`;
+        bubbles.appendChild(b);
+      }
+
+      const droplets = document.createElement('div');
+      droplets.className = 'droplets';
+      // Champagne spray droplets (outward arc + fall)
+      for (let i = 0; i < 38; i++) {
+        const d = document.createElement('div');
+        d.className = 'droplet';
+        const s = rand(4, 9);
+        const dir = (i % 2 === 0) ? -1 : 1;
+        const spread = rand(80, 360) * dir;
+        d.style.setProperty('--s', `${s}px`);
+        d.style.setProperty('--r', `${rand(-25, 25)}deg`);
+        d.style.setProperty('--dx', `${spread}px`);
+        d.style.setProperty('--dy', `${rand(-140, -220)}px`);
+        d.style.setProperty('--dx2', `${spread * rand(1.05, 1.35)}px`);
+        d.style.setProperty('--dy2', `${rand(60, 220)}px`);
+        d.style.setProperty('--d', `${rand(900, 1400)}ms`);
+        d.style.animationDelay = `${rand(0, 140)}ms`;
+        droplets.appendChild(d);
+      }
+
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      const colors = ['rgba(255,215,0,0.95)', 'rgba(161,0,255,0.92)', 'rgba(255,255,255,0.88)', 'rgba(92,0,255,0.88)'];
+      for (let i = 0; i < 26; i++) {
+        const c = document.createElement('div');
+        c.className = 'conf';
+        c.style.setProperty('--x', `${rand(2, 98)}%`);
+        c.style.setProperty('--r', `${rand(-40, 40)}deg`);
+        c.style.setProperty('--h', `${rand(180, 360)}px`);
+        c.style.setProperty('--d', `${rand(900, 1600)}ms`);
+        c.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+        c.style.animationDelay = `${rand(0, 260)}ms`;
+        confetti.appendChild(c);
+      }
+
+      celebrate.appendChild(spray);
+      celebrate.appendChild(droplets);
+      celebrate.appendChild(bubbles);
+      celebrate.appendChild(confetti);
+
+      window.setTimeout(() => {
+        celebrate.classList.remove('is-on');
+        window.setTimeout(() => { celebrate.innerHTML = ''; }, 200);
+      }, 1900);
+    }
+
+    function medalForRank(r) {
+      if (r === 1) return { label: '1', bg: 'linear-gradient(180deg, rgba(255,215,0,0.28), rgba(255,255,255,0.06))', border: 'rgba(255,215,0,0.34)' };
+      if (r === 2) return { label: '2', bg: 'linear-gradient(180deg, rgba(200,200,210,0.22), rgba(255,255,255,0.06))', border: 'rgba(220,220,235,0.26)' };
+      return { label: '3', bg: 'linear-gradient(180deg, rgba(205,127,50,0.24), rgba(255,255,255,0.06))', border: 'rgba(205,127,50,0.28)' };
+    }
+
+    function setDetails(w) {
+      const drivers = w.drivers?.length ? w.drivers.join(', ') : '—';
+      const constructors = w.constructors?.length ? w.constructors.join(', ') : '—';
+
+      kv.innerHTML = `
+        <div class="k">Place</div><div class="v">P${w.rank}</div>
+        <div class="k">Team</div><div class="v">${w.teamName}</div>
+        <div class="k">Manager</div><div class="v">${w.manager}</div>
+        <div class="k">Points</div><div class="v">${w.pts}</div>
+        <div class="k">Drivers</div><div class="v"><small>${drivers}</small></div>
+        <div class="k">Teams</div><div class="v"><small>${constructors}</small></div>
+      `;
+    }
+
+    function selectRank(rank) {
+      Array.from(podium.children).forEach(el => el.classList.remove('is-selected'));
+      const el = podium.querySelector(`[data-rank="${rank}"]`);
+      if (el) el.classList.add('is-selected');
+      const w = winners.find(x => x.rank === rank);
+      if (w) setDetails(w);
+      if (rank === 1) champagnePop();
+    }
+
+    function renderSeasonStandings() {
+      if (!seasonLeft || !seasonRight) return;
+      seasonLeft.innerHTML = '';
+      seasonRight.innerHTML = '';
+
+      const closeAll = () => {
+        const all = [];
+        all.push(...Array.from(seasonLeft.children));
+        all.push(...Array.from(seasonRight.children));
+        all.forEach(el => el.classList.remove('is-open'));
+      };
+
+      const renderInto = (host, items) => {
+        for (const s of items) {
+          const row = document.createElement('div');
+          row.className = 'teamRow';
+          row.setAttribute('role', 'button');
+          row.setAttribute('tabindex', '0');
+          row.dataset.open = '0';
+
+          const top = document.createElement('div');
+          top.className = 'teamTop';
+
+          const pos = document.createElement('div');
+          pos.className = 'pos';
+          pos.textContent = `#${s.position}`;
+
+          const text = document.createElement('div');
+          text.className = 'teamText';
+          const name = document.createElement('div');
+          name.className = 'teamName';
+          name.textContent = s.teamName;
+          const mgr = document.createElement('div');
+          mgr.className = 'teamMgr';
+          mgr.textContent = s.manager;
+          text.appendChild(name);
+          text.appendChild(mgr);
+
+          const score = document.createElement('div');
+          score.className = 'score';
+          score.textContent = `${s.pts} pts`;
+
+          top.appendChild(pos);
+          top.appendChild(text);
+          top.appendChild(score);
+
+          const details = document.createElement('div');
+          details.className = 'teamDetails';
+          const drivers = s.drivers?.length ? s.drivers.join(', ') : '—';
+          const teams = s.constructors?.length ? s.constructors.join(', ') : '—';
+          details.textContent = `Drivers: ${drivers}\nTeams: ${teams}`;
+
+          const toggle = () => {
+            const willOpen = !row.classList.contains('is-open');
+            closeAll();
+            if (willOpen) row.classList.add('is-open');
+            row.dataset.open = row.classList.contains('is-open') ? '1' : '0';
+          };
+
+          row.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            toggle();
+          });
+
+          row.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              toggle();
+            }
+          });
+
+          row.appendChild(top);
+          row.appendChild(details);
+          host.appendChild(row);
+        }
+      };
+
+      const leftItems = seasonStandings.filter(s => s.position <= 20);
+      const rightItems = seasonStandings.filter(s => s.position >= 21 && s.position <= 40);
+      renderInto(seasonLeft, leftItems);
+      renderInto(seasonRight, rightItems);
+
+      window.addEventListener('click', () => closeAll());
+    }
+
+    function renderRaceMetaAndPodium() {
+      const title = document.getElementById('raceMetaTitle');
+      const sub = document.getElementById('raceMetaSub');
+      const host = document.getElementById('racePodium');
+
+      if (title) title.textContent = 'Race';
+      if (sub) {
+        const parts = [raceMeta.location, raceMeta.date, raceMeta.year].filter(Boolean);
+        sub.textContent = parts.length ? parts.join(' • ') : '—';
+      }
+
+      if (!host) return;
+      host.innerHTML = '';
+      for (const p of racePodium) {
+        const item = document.createElement('div');
+        item.className = 'racePodiumItem';
+        item.dataset.pos = String(p.pos);
+        item.innerHTML = `
+          <div class="racePodiumPos">P${p.pos}</div>
+          <div class="racePodiumName">${p.name}</div>
+          <div class="racePodiumTeam">${p.team}</div>
+        `;
+        host.appendChild(item);
+      }
+    }
+
+    function ensureTrackImage() {
+      const img = document.getElementById('raceMapImg');
+      const imgBg = document.getElementById('raceMapImgBg');
+      const card = img ? img.closest('.trackCard') : null;
+      if (!img || !card) return;
+
+      const sources = ['race-map.jpg', 'race-map.png', 'race-map.png.png'];
+      let idx = 0;
+
+      const showMissing = () => {
+        card.classList.add('is-missing');
+      };
+
+      const showOk = () => {
+        card.classList.remove('is-missing');
+        if (imgBg) imgBg.src = img.currentSrc || img.src;
+      };
+
+      const tryNext = () => {
+        if (idx >= sources.length) {
+          showMissing();
+          return;
+        }
+        const next = sources[idx++];
+        img.src = `${next}?v=${Date.now()}`;
+      };
+
+      img.addEventListener('load', () => showOk());
+      img.addEventListener('error', () => tryNext());
+
+      if (img.complete && img.naturalWidth > 0) {
+        showOk();
+      } else {
+        tryNext();
+      }
+    }
+
+    function render() {
+      podium.innerHTML = '';
+      for (const w of winners) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.rank = String(w.rank);
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const medal = medalForRank(w.rank);
+
+        card.innerHTML = `
+          <div class="rank"><b>P${w.rank}</b><div class="medal" style="background:${medal.bg}; border-color:${medal.border}">${medal.label}</div></div>
+          <div class="team">${w.teamName}</div>
+          <div class="mgr">${w.manager}</div>
+          <div class="pts">${w.pts} pts</div>
+          <div class="drivers">Top drivers: ${w.drivers.slice(0, 3).join(', ')}</div>
+          <div class="stripe"></div>
+        `;
+
+        const activate = () => selectRank(w.rank);
+        card.addEventListener('click', (ev) => { ev.stopPropagation(); activate(); });
+        card.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activate(); }
+        });
+
+        podium.appendChild(card);
+      }
+
+      selectRank(1);
+    }
+
+    render();
+    renderSeasonStandings();
+    ensureTrackImage();
+    renderRaceMetaAndPodium();
+  </script>
+</body>
+</html>
